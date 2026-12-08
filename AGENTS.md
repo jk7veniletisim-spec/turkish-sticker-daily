@@ -31,5 +31,5 @@ use the editor.
 
 ## Project rules
 - The WhatsApp channel link lives only in `src/lib/site.ts` (one place to change it).
-- The brand logo is `public/logo.png`; `public/favicon.png` is derived from it, so regenerate both together.
+- The brand logo is `src/assets/logo.png`, imported in code (hashed URL, so a stale cached copy can never show); `public/favicon.png` is derived from it, so regenerate both together.
 - Single dark theme: `:root` in `src/styles.css` holds the dark tokens; no light/dark toggle.

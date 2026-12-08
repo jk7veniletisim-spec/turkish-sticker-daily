@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { EyeOff, Gift, Sparkles } from "lucide-react";
+import { Gift, Sparkles } from "lucide-react";
 
+import logoUrl from "../assets/logo.png";
 import { WHATSAPP_CHANNEL_URL } from "../lib/site";
 
 const TITLE = "Türkiye'nin Stickerı - WhatsApp Kanalı";
@@ -24,7 +25,6 @@ export const Route = createFileRoute("/")({
 const perks = [
   { icon: Sparkles, label: "Günlük Yeni Sticker" },
   { icon: Gift, label: "Tamamen Ücretsiz" },
-  { icon: EyeOff, label: "Gizli Numara" },
 ];
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -49,7 +49,7 @@ function Index() {
 
         <div className="logo-ring mx-auto mt-6 size-24 rounded-full p-[2px]">
           <img
-            src="/logo.png"
+            src={logoUrl}
             alt="Türkiye'nin Stickerı logosu"
             width={96}
             height={96}
@@ -66,7 +66,7 @@ function Index() {
           Sohbetlerine renk katmak için hemen kanala katıl.
         </p>
 
-        <ul className="mt-6 grid grid-cols-3 gap-2">
+        <ul className="mt-6 grid grid-cols-2 gap-2">
           {perks.map(({ icon: Icon, label }) => (
             <li
               key={label}
