@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The WhatsApp channel link lives only in `src/lib/site.ts` (one place to change it).
+- The brand logo is `public/logo.png`; `public/favicon.png` is derived from it, so regenerate both together.
+- Single dark theme: `:root` in `src/styles.css` holds the dark tokens; no light/dark toggle.
