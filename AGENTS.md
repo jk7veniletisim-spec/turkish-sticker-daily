@@ -33,3 +33,7 @@ use the editor.
 - The WhatsApp channel link lives only in `src/lib/site.ts` (one place to change it).
 - The brand logo is `src/assets/logo.png`, imported in code (hashed URL, so a stale cached copy can never show); `public/favicon.png` is derived from it, so regenerate both together.
 - Single dark theme: `:root` in `src/styles.css` holds the dark tokens; no light/dark toggle.
+- Video data access goes through `src/lib/videos.ts` with the browser client; row-level rules (not app code) decide who sees or changes what, so no server functions are needed.
+- The `videos` storage bucket is private (public buckets are blocked in this workspace); playback and download use signed URLs, and download adds `&download=<name>` to the same URL.
+- Admin = `admin` row in `user_roles`; emails in `admin_emails` get it automatically on first sign-in. Admin page lives under `src/routes/_authenticated/`.
+- Inner pages (everything except `/`) wrap content in `SiteShell` for the shared header.

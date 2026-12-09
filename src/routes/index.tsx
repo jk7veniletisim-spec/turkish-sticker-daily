@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Gift, Sparkles } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Gift, PlayCircle, Sparkles, Upload } from "lucide-react";
 
 import logoUrl from "../assets/logo.png";
 import { WHATSAPP_CHANNEL_URL } from "../lib/site";
@@ -91,6 +91,23 @@ function Index() {
           <WhatsAppIcon className="size-[22px]" />
           Kanala Katıl
         </a>
+
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <Link
+            to="/videolar"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-foreground/[0.03] text-sm font-semibold text-foreground transition-colors hover:bg-foreground/[0.07]"
+          >
+            <PlayCircle className="size-4 text-primary" aria-hidden="true" />
+            Videolar
+          </Link>
+          <Link
+            to="/video-gonder"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-foreground/[0.03] text-sm font-semibold text-foreground transition-colors hover:bg-foreground/[0.07]"
+          >
+            <Upload className="size-4 text-primary" aria-hidden="true" />
+            Video Gönder
+          </Link>
+        </div>
 
         <p className="mt-4 text-[11px] leading-snug text-muted-foreground/60">
           WhatsApp üzerinden tek tıkla katılabilir, dilediğiniz zaman ayrılabilirsiniz.
