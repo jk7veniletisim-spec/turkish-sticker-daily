@@ -1,11 +1,19 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Check, LogOut, Trash2, X } from "lucide-react";
+import { Check, LogOut, Pencil, Trash2, X } from "lucide-react";
+import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { SiteShell } from "@/components/site-shell";
 import { supabase } from "@/integrations/supabase/client";
-import { deleteVideo, fetchVideos, reviewVideo, type VideoItem, type VideoStatus } from "@/lib/videos";
+import {
+  deleteVideo,
+  fetchVideos,
+  reviewVideo,
+  updateVideoDetails,
+  type VideoItem,
+  type VideoStatus,
+} from "@/lib/videos";
 
 const TABS: { status: VideoStatus; label: string; empty: string }[] = [
   { status: "pending", label: "Bekleyen", empty: "İncelenmeyi bekleyen video yok." },
@@ -168,15 +176,7 @@ function VideoList({ status, emptyText }: { status: VideoStatus; emptyText: stri
             ) : null}
           </div>
           <div className="p-4">
-            <h2 className="truncate text-base font-bold text-foreground">{video.title}</h2>
-            <p className="mt-0.5 truncate text-xs text-muted-foreground">
-              {video.submitterName ?? "İsimsiz"} ·{" "}
-              {new Date(video.createdAt).toLocaleString("tr-TR", {
-                dateStyle: "medium",
-                timeStyle: "short",
-              })}
-              {status === "approved" ? ` · ${video.likeCount} beğeni` : ""}
-            </p>
+            <VideoDetails video={video} showLikes={status === "approved"} onSaved={refresh} />
             <div className="mt-4 flex gap-2">
               {status !== "approved" ? (
                 <button
@@ -216,5 +216,111 @@ function VideoList({ status, emptyText }: { status: VideoStatus; emptyText: stri
         </li>
       ))}
     </ul>
+  );
+}
+
+const editField =
+  "mt-1 h-10 w-full rounded-xl border border-input bg-foreground/[0.03] px-3 text-sm text-foreground outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40";
+
+function VideoDetails({
+  video,
+  showLikes,
+  onSaved,
+}: {
+  video: VideoItem;
+  showLikes: boolean;
+  onSaved: () => Promise<void>;
+}) {
+  const [editing, setEditing] = useState(false);
+  const [title, setTitle] = useState(video.title);
+  const [name, setName] = useState(video.submitterName ?? "");
+
+  const save = useMutation({
+    mutationFn: () => updateVideoDetails(video.id, { title, submitterName: name }),
+    onSuccess: async () => {
+      await onSaved();
+      setEditing(false);
+      toast.success("Değişiklikler kaydedildi.");
+    },
+    onError: () => toast.error("Kaydedilemedi, tekrar dener misin?"),
+  });
+
+  function startEditing() {
+    setTitle(video.title);
+    setName(video.submitterName ?? "");
+    setEditing(true);
+  }
+
+  function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    if (title.trim()) save.mutate();
+  }
+
+  if (editing) {
+    return (
+      <form onSubmit={onSubmit}>
+        <label className="block text-xs font-medium text-muted-foreground">
+          Başlık
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            required
+            maxLength={80}
+            autoFocus
+            className={editField}
+          />
+        </label>
+        <label className="mt-3 block text-xs font-medium text-muted-foreground">
+          Gönderen adı (boş bırakılabilir)
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            maxLength={40}
+            className={editField}
+          />
+        </label>
+        <div className="mt-3 flex gap-2">
+          <button
+            type="submit"
+            disabled={!title.trim() || save.isPending}
+            className="h-9 flex-1 rounded-xl bg-primary text-sm font-bold text-primary-foreground hover:brightness-110 disabled:opacity-60"
+          >
+            {save.isPending ? "Kaydediliyor…" : "Kaydet"}
+          </button>
+          <button
+            type="button"
+            disabled={save.isPending}
+            onClick={() => setEditing(false)}
+            className="h-9 flex-1 rounded-xl border border-border bg-foreground/[0.03] text-sm font-semibold text-foreground hover:bg-foreground/[0.07]"
+          >
+            Vazgeç
+          </button>
+        </div>
+      </form>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
+      <div className="min-w-0">
+        <h2 className="truncate text-base font-bold text-foreground">{video.title}</h2>
+        <p className="mt-0.5 truncate text-xs text-muted-foreground">
+          {video.submitterName ?? "İsimsiz"} ·{" "}
+          {new Date(video.createdAt).toLocaleString("tr-TR", {
+            dateStyle: "medium",
+            timeStyle: "short",
+          })}
+          {showLikes ? ` · ${video.likeCount} beğeni` : ""}
+        </p>
+      </div>
+      <button
+        type="button"
+        onClick={startEditing}
+        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-foreground/[0.03] px-2.5 text-xs font-semibold text-foreground hover:bg-foreground/[0.07]"
+      >
+        <Pencil className="size-3.5" aria-hidden="true" />
+        Düzenle
+      </button>
+    </div>
   );
 }

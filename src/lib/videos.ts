@@ -115,6 +115,17 @@ export async function reviewVideo(id: string, status: VideoStatus) {
   if (error) throw error;
 }
 
+/** Admin-only (row-level rules): fix the title or sender name of a submission. */
+export async function updateVideoDetails(id: string, input: { title: string; submitterName: string }) {
+  const title = input.title.trim();
+  if (!title) throw new Error("Başlık boş olamaz.");
+  const { error } = await supabase
+    .from("videos")
+    .update({ title, submitter_name: input.submitterName.trim() || null })
+    .eq("id", id);
+  if (error) throw error;
+}
+
 export async function deleteVideo(video: Pick<VideoItem, "id" | "filePath">) {
   const { error: fileError } = await supabase.storage.from(VIDEO_BUCKET).remove([video.filePath]);
   if (fileError) throw fileError;
