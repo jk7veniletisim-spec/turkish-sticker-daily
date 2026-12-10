@@ -176,13 +176,6 @@ function SubmitVideoPage() {
               <Upload className="size-5" aria-hidden="true" />
               {send.isPending ? "Yükleniyor…" : "Gönder"}
             </button>
-            <p className="mt-3 text-center text-[11px] leading-snug text-muted-foreground/60">
-              Videoyu yükleyerek{" "}
-              <Link to="/gizlilik" className="underline underline-offset-2 hover:text-muted-foreground">
-                Gizlilik Politikası
-              </Link>
-              ’nı kabul ettiğini ve içeriğin herkese açık yayınlanabileceğini onaylarsın.
-            </p>
           </form>
         )}
       </section>
