@@ -31,7 +31,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </Link>
         </nav>
       </header>
-      <main className="mx-auto w-full max-w-5xl px-4 pt-4 pb-16">{children}</main>
+      <main className="mx-auto w-full max-w-5xl px-4 pt-4 pb-10">{children}</main>
+      <footer className="pb-6 text-center">
+        <Link
+          to="/gizlilik"
+          className="text-[10px] text-muted-foreground/40 underline-offset-2 transition-colors hover:text-muted-foreground hover:underline"
+        >
+          Gizlilik
+        </Link>
+      </footer>
     </div>
   );
 }

@@ -112,6 +112,12 @@ function Index() {
         <p className="mt-4 text-[11px] leading-snug text-muted-foreground/60">
           WhatsApp üzerinden tek tıkla katılabilir, dilediğiniz zaman ayrılabilirsiniz.
         </p>
+        <Link
+          to="/gizlilik"
+          className="mt-2 inline-block text-[10px] text-muted-foreground/40 underline-offset-2 transition-colors hover:text-muted-foreground hover:underline"
+        >
+          Gizlilik
+        </Link>
       </section>
     </main>
   );

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as GizlilikRouteImport } from './routes/gizlilik'
 import { Route as VideoGonderRouteImport } from './routes/video-gonder'
 import { Route as VideolarRouteImport } from './routes/videolar'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -28,6 +29,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GizlilikRoute = GizlilikRouteImport.update({
+  id: '/gizlilik',
+  path: '/gizlilik',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VideoGonderRoute = VideoGonderRouteImport.update({
@@ -49,6 +55,7 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/gizlilik': typeof GizlilikRoute
   '/video-gonder': typeof VideoGonderRoute
   '/videolar': typeof VideolarRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -56,6 +63,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/gizlilik': typeof GizlilikRoute
   '/video-gonder': typeof VideoGonderRoute
   '/videolar': typeof VideolarRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -65,20 +73,23 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/gizlilik': typeof GizlilikRoute
   '/video-gonder': typeof VideoGonderRoute
   '/videolar': typeof VideolarRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/video-gonder' | '/videolar' | '/admin'
+  fullPaths:
+    '/' | '/auth' | '/gizlilik' | '/video-gonder' | '/videolar' | '/admin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/video-gonder' | '/videolar' | '/admin'
+  to: '/' | '/auth' | '/gizlilik' | '/video-gonder' | '/videolar' | '/admin'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/gizlilik'
     | '/video-gonder'
     | '/videolar'
     | '/_authenticated/admin'
@@ -88,6 +99,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  GizlilikRoute: typeof GizlilikRoute
   VideoGonderRoute: typeof VideoGonderRoute
   VideolarRoute: typeof VideolarRoute
 }
@@ -113,6 +125,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gizlilik': {
+      id: '/gizlilik'
+      path: '/gizlilik'
+      fullPath: '/gizlilik'
+      preLoaderRoute: typeof GizlilikRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/video-gonder': {
@@ -154,6 +173,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  GizlilikRoute: GizlilikRoute,
   VideoGonderRoute: VideoGonderRoute,
   VideolarRoute: VideolarRoute,
 }
